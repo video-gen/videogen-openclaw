@@ -120,7 +120,7 @@ export const videoEditsSchema = looseObjectArray(
 
 export const captionStyleSchema = Type.Union([looseObject(), Type.Null()], {
   description:
-    "Caption style overrides object, or null to hide captions. Omit for the default caption style.",
+    "Caption style overrides object. Captions are hidden unless you pass an object; pass {} for the default caption style. Omit or pass null to hide captions.",
 });
 
 export const numResultsField = Type.Optional(

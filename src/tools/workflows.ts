@@ -187,24 +187,38 @@ export function buildWorkflowTools(tool: ToolFactory): DefinedTool[] {
       name: "prompt_to_video_clip",
       label: "Prompt to video",
       description:
-        "Generate one short AI video clip (1-30 seconds) from a text prompt inside an editable project. VideoGen generates an opening frame (optionally guided by reference images), then animates it into a video. Starts the workflow and, by default, waits for the finished render. Does not accept videoEdits. For a standalone clip without a project, use generate_video_clip. For longer narrated multi-scene videos, use script_to_video.",
+        "Default tool for making a video from an idea. Generates a finished AI video (up to 120 seconds) from one prompt inside an editable project. With generationMode unset (AUTO), VideoGen picks one continuous shot, several shots cut together with narration and music, or an animated composition with designed text and graphics. Starts the workflow and, by default, waits for the finished render. Does not accept videoEdits. For a standalone clip without a project, use generate_video_clip.",
       parameters: Type.Object({
         prompt: Type.String({
           description:
-            "Text prompt describing the video to generate (e.g. 'A golden retriever running through a sunlit meadow in slow motion, cinematic').",
+            "The whole video in plain language: subject, action, setting, style, any spoken lines, and any on-screen text.",
         }),
         imageFileIds: Type.Optional(
           Type.Array(Type.String(), {
             maxItems: 4,
-            description: "Uploaded reference image file ids that guide the opening frame.",
+            description: "Uploaded reference image file ids that guide the generated video.",
           }),
+        ),
+        generationMode: Type.Optional(
+          Type.Union(
+            [
+              Type.Literal("AUTO"),
+              Type.Literal("SINGLE_CLIP"),
+              Type.Literal("SEQUENCE_OF_CLIPS"),
+              Type.Literal("FREEFORM_COMPOSITION"),
+            ],
+            {
+              description:
+                "Leave unset (AUTO) unless the user asks for a specific format. SINGLE_CLIP is one continuous shot, SEQUENCE_OF_CLIPS cuts several shots together, FREEFORM_COMPOSITION animates designed text and graphics with footage.",
+            },
+          ),
         ),
         durationSeconds: Type.Optional(
           Type.Integer({
             minimum: 1,
-            maximum: 30,
+            maximum: 120,
             description:
-              "Desired clip length in whole seconds (1-30). Defaults to 10. Clamped to the selected quality's supported range.",
+              "Desired video length in whole seconds (1-120). Omit to fit the prompt. SINGLE_CLIP is clamped to the selected quality's clip range.",
           }),
         ),
         aspectRatio: Type.Optional(aspectRatioSchema),

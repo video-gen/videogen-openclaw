@@ -2,7 +2,7 @@
   "id": "videogen",
   "name": "VideoGen - AI Video Generator",
   "description": "Generate videos and media with VideoGen. Exposes the full VideoGen API (workflows, image/video/audio generation, media editing, projects, files) as native OpenClaw tools.",
-  "version": "2.6.0",
+  "version": "2.8.0",
   "configSchema": {
     "type": "object",
     "properties": {
@@ -69,10 +69,7 @@
       "list_languages",
       "get_me",
       "get_app_deep_link",
-      "get_getting_started_guidance",
-      "get_async_tasks_guidance",
-      "get_workflows_guidance",
-      "get_tools_vs_workflows_guidance"
+      "get_getting_started_guidance"
     ]
   }
 }

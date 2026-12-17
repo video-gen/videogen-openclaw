@@ -81,18 +81,20 @@ export function buildAppDeepLinkTools(tool: ToolFactory): DefinedTool[] {
           }),
         ),
       }),
-      execute: async (params, config) => {
+      execute: (params, config) => {
         const action = appDeepLinkActionFromToolArgs(params);
         if (action == null) {
-          throw new Error(
-            "Invalid deep-link arguments. For NAVIGATE pass destination; for OPEN_HELP_ARTICLE pass articleSlug; for OPEN_MANAGE_INTEGRATION pass provider.",
+          return Promise.reject(
+            new Error(
+              "Invalid deep-link arguments. For NAVIGATE pass destination; for OPEN_HELP_ARTICLE pass articleSlug; for OPEN_MANAGE_INTEGRATION pass provider.",
+            ),
           );
         }
 
-        return {
+        return Promise.resolve({
           url: buildAppDeepLinkUrl(action, { apiBaseUrl: resolveBaseUrl(config) }),
           action: action.type,
-        };
+        });
       },
     }),
   ];
